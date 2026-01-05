@@ -67,6 +67,7 @@ for i in range(1,51) :
             href_h3 = i.find("h3").find("a").get("href")
             description_temp = recuperer_detaille_livre(href_h3)
             liste_description.append(description_temp)
+            
 
             data_set.append({
                 'Titre': titre_temp,
@@ -82,10 +83,11 @@ for i in range(1,51) :
     
 df = pd.DataFrame(data_set)
 
+
 livre_under20 = df[df['Prix'] < 20]
 print(livre_under20)
     
-df.to_csv('resultats_livres.csv', index=False, encoding= response.apparent_encoding , sep = ';')
+df.to_csv('/Users/malcolmblesa/Desktop/testWebSraping/resultats_livres.csv', index=False, encoding= response.apparent_encoding , sep = ';')
 print("\n Données sauvegardées dans 'resultats_livres.csv'")
 
 

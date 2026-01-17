@@ -1,5 +1,5 @@
-
-import requests
+import asyncio
+import aiohttp
 from bs4 import BeautifulSoup
 import pandas as pd 
 
@@ -10,7 +10,7 @@ headers = {
 }
 
 
-def recuperer_detaille_livre(href_titre) :
+def recuperer_description_livre(href_titre) :
     e_description = "no"
     url_detaille = "https://books.toscrape.com/catalogue/"+href_titre
     new_response = requests.get(url_detaille,headers = headers)
@@ -65,7 +65,7 @@ for i in range(1,51) :
             liste_stock.append(stock_temp)
 
             href_h3 = i.find("h3").find("a").get("href")
-            description_temp = recuperer_detaille_livre(href_h3)
+            description_temp = recuperer_description_livre(href_h3)
             liste_description.append(description_temp)
             
 
